@@ -1,0 +1,89 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Archivo';
+  src: url('./assets/fonts/archivo-latin-wdth-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Heebo';
+  src: url('./assets/fonts/heebo-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@theme {
+  --color-*: initial;
+  --color-steel: #345c72;
+  --color-steel-light: #8fb8ce;
+  --color-charcoal: #2a2e30;
+  --color-white: #ffffff;
+  /* Only for the WhatsApp button's hover, with charcoal text. */
+  --color-whatsapp: #25d366;
+
+  --font-sans: 'Heebo', system-ui, sans-serif;
+  --font-display: 'Archivo', 'Arial Black', sans-serif;
+
+  /* The one-sided round corner of the resume header. */
+  --radius-slab: clamp(3rem, 9vw, 8.5rem);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* Opening a video hides the scrollbar. Keep its space so nothing jumps. */
+    scrollbar-gutter: stable;
+    background: var(--color-charcoal);
+  }
+
+  body {
+    @apply bg-charcoal font-sans text-lg text-white antialiased;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-steel-light);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-stretch: 125%;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -0.035em;
+}
+
+/* Section headings: fill a phone's width, then grow slowly and stop. */
+@utility title {
+  @apply display;
+  font-size: min(11vw, max(4.25rem, 7.4vw), 8.5rem);
+}
+
+/* Side margins. Past 110rem the content stays centered. */
+@utility gutter {
+  padding-inline: max(clamp(1rem, 3.5vw, 3.5rem), (100vw - 110rem) / 2);
+}
+
+@utility section-y {
+  padding-block: clamp(4.5rem, 10vw, 10rem);
+}
+
+/* Shared width for single works and photos: a 16:9 picture always fits on the screen. */
+@utility frame {
+  width: min(100%, max(36rem, (100svh - 10rem) * 16 / 9));
+  margin-inline: auto;
+}
